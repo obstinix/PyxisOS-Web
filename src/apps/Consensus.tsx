@@ -221,7 +221,7 @@ export function ConsensusApp(_: AppProps) {
             ].join('\n')}
           </pre>
           <p className="muted small">
-            Rules ported from <span className="mono">native/consensus/src/deterministic.rs</span>: domain weight 2.5×, conditional approvals count 0.8×, security reject is a veto, conflict = high-confidence (≥0.85) approve and reject; accepted when score ≥ 0.65 and approvals ≥ rejections.
+            Rules ported from <span className="mono wrap-anywhere">native/consensus/src/deterministic.rs</span>: domain weight 2.5×, conditional approvals count 0.8×, security reject is a veto, conflict = high-confidence (≥0.85) approve and reject; accepted when score ≥ 0.65 and approvals ≥ rejections.
           </p>
         </aside>
       </div>

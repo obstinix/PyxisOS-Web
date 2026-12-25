@@ -309,7 +309,7 @@ function DesktopIcons() {
     entries = [];
   }
   return (
-    <div className="desktop-icons" aria-label="Desktop files">
+    <div className="desktop-icons" role="group" aria-label="Desktop files">
       {entries.slice(0, 24).map((e) => (
         <button
           key={e.path}
@@ -518,7 +518,7 @@ export function Desktop() {
           <button
             className="topbar-brand"
             onClick={() => setLauncher((v) => !v)}
-            aria-label="Open launcher"
+            aria-label={`${CODENAME} // ${CHANNEL}: open launcher`}
             aria-expanded={launcher}
             title="Launcher (Alt+Space / Ctrl+K)"
           >
@@ -533,7 +533,7 @@ export function Desktop() {
           </span>
         </div>
         <div className="topbar-right">
-          <button className="topbar-search" onClick={() => setPalette(true)} aria-label="Search or run a command" title="Command palette (Ctrl+K)">
+          <button className="topbar-search" onClick={() => setPalette(true)} aria-label="Search or run… Ctrl K" title="Command palette (Ctrl+K)">
             <Icon.search size={14} />
             <span>Search or run…</span>
             <kbd>Ctrl K</kbd>

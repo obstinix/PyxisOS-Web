@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppProps } from './types';
 import { useStore } from '../core/store';
+import { serviceRuntime } from '../core/services';
 import { CheckResult, diagnosticsStore, formatReport, runDiagnostics } from '../core/diagnostics';
 import { getAction, runAction } from '../core/actions';
 import { runtime } from '../core/system';
@@ -17,25 +18,30 @@ const TONE = { pass: 'ok', warn: 'warn', fail: 'err', skip: 'muted' } as const;
 export function DoctorApp(_: AppProps) {
   const report = useStore(diagnosticsStore);
   const [busy, setBusy] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
+  const services = useStore(serviceRuntime);
+  const [picked, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'problems'>('all');
 
   const run = async () => {
     setBusy(true);
     try {
-      await runDiagnostics();
+      let seen;
+      do {
+        seen = serviceRuntime.get();
+        await runDiagnostics();
+      } while (seen !== serviceRuntime.get());
     } finally {
       setBusy(false);
     }
   };
 
+  // The stored report dates from boot, so check again on opening and when a service changes.
   useEffect(() => {
-    if (!report) void run();
-  }, []);
+    void run();
+  }, [services]);
 
-  useEffect(() => {
-    if (report && !selected) setSelected((report.results.find((r) => r.status === 'fail' || r.status === 'warn') ?? report.results[0])?.id ?? null);
-  }, [report, selected]);
+  const firstProblem = report?.results.find((r) => r.status === 'fail' || r.status === 'warn');
+  const selected = picked ?? firstProblem?.id ?? report?.results[0]?.id ?? null;
 
   const results = (report?.results ?? []).filter((r) => filter === 'all' || r.status === 'warn' || r.status === 'fail');
   const sel = report?.results.find((r) => r.id === selected);

@@ -447,3 +447,7 @@ kbd {
   font-size: 0.93rem;
   border-bottom: 1px solid var(--border);
 }
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}

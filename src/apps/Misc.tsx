@@ -204,7 +204,7 @@ export function AboutApp(_: AppProps) {
           (AGPL-3.0). See the README for provenance.
         </dd>
       </dl>
-      <h3>Simulation boundaries</h3>
+      <h2>Simulation boundaries</h2>
       <ul className="limits">
         {LIMITATIONS.map((l) => (
           <li key={l}>{l}</li>

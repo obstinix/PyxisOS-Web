@@ -51,7 +51,7 @@
   --border-strong: #37373e;
   --text-1: #ececed;
   --text-2: #a4a4ab;
-  --text-3: #6b6b73;
+  --text-3: #8d8d96;
   --ok: #7cb592;
   --warn: #d2a55c;
   --err: #e46a78;
@@ -76,8 +76,8 @@
   --border-strong: #c6c1bd;
   --text-1: #19181a;
   --text-2: #55545a;
-  --text-3: #85838a;
-  --ok: #2f7d52;
+  --text-3: #65636a;
+  --ok: #276a45;
   --warn: #93661c;
   --err: #b4303f;
   --info: #4d5568;

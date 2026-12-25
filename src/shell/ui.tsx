@@ -317,7 +317,9 @@ export function useFocusTrap(ref: React.RefObject<HTMLElement>, active = true): 
     document.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('keydown', onKey, true);
-      if (previous && document.contains(previous)) previous.focus({ preventScroll: true });
+      // Focusing an element raises its window, so leave it alone if another window took over.
+      const home = previous?.closest('.window');
+      if (previous && document.contains(previous) && (!home || home.classList.contains('focused'))) previous.focus({ preventScroll: true });
     };
   }, [ref, active]);
 }

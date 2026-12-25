@@ -64,7 +64,7 @@ function AppPermissions() {
     <div className="aegis-perms">
       <nav className="settings-nav" aria-label="Applications">
         {apps.map((a) => (
-          <button key={a.id} className={`side-item${app === a.id ? ' active' : ''}`} onClick={() => setApp(a.id)}>
+          <button key={a.id} className={`side-item${app === a.id ? ' active' : ''}`} aria-current={app === a.id || undefined} onClick={() => setApp(a.id)}>
             {a.name} <span className="muted small">{a.capabilities.length}</span>
           </button>
         ))}

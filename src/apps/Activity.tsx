@@ -64,7 +64,7 @@ export function ActivityApp(_: AppProps) {
           Clear
         </button>
       </div>
-      <div className="app-scroll">
+      <div className="app-scroll" tabIndex={0} role="region" aria-label="Activity records">
         {shown.length === 0 ? (
           <EmptyState title="No assistant activity">Ask Astral Intelligence to do something, e.g. “open the system monitor”. Proposed and completed actions are listed here.</EmptyState>
         ) : (

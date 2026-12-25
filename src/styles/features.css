@@ -1116,6 +1116,40 @@
   .aegis-perms {
     flex-direction: column;
   }
+  .aegis-perms .settings-nav {
+    flex: none;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    border-right: 0;
+  }
+  .aegis-perms .settings-nav .side-item {
+    width: auto;
+  }
+  .aegis-perms .table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .aegis-perms .table thead {
+    display: none;
+  }
+  .aegis-perms .table td {
+    padding: 0;
+    border: 0;
+  }
+  .aegis-perms .table td:nth-child(2)::before {
+    content: 'Declared: ';
+  }
+  .aegis-perms .table td:nth-child(3)::before {
+    content: 'Risk: ';
+  }
+  .aegis-perms .table td:first-child,
+  .aegis-perms .table td:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .sysinfo {

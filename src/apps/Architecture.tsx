@@ -128,7 +128,7 @@ export function ArchitectureApp(_: AppProps) {
 
   return (
     <div className="arch">
-      <div className="arch-map app-scroll" role="list" aria-label="PyxisOS components by layer">
+      <div className="arch-map app-scroll" role="group" aria-label="PyxisOS components by layer">
         <div className="arch-legend small">
           <Badge kind="IMPLEMENTED" /> in this web build
           <Badge kind="SIMULATED" /> browser stand-in
@@ -142,7 +142,6 @@ export function ArchitectureApp(_: AppProps) {
               {COMPONENTS.filter((c) => c.layer === layer).map((c) => (
                 <button
                   key={c.id}
-                  role="listitem"
                   className={`arch-node web-${c.web.toLowerCase().replace(' ', '-')}${c.id === selected ? ' active' : ''}${related.has(c.id) ? ' related' : ''}`}
                   onClick={() => setSelected(c.id)}
                   aria-pressed={c.id === selected}

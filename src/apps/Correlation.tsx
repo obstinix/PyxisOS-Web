@@ -17,7 +17,7 @@ export function CorrelationApp(_: AppProps) {
   return (
     <div className="correlation">
       <div className="split">
-        <div className="app-scroll split-list">
+        <div className="app-scroll split-list" tabIndex={0} role="region" aria-label="Incidents">
           {incidents.length === 0 && (
             <EmptyState icon={<Icon.check size={26} />} title="No related problems found">
               Incidents appear when warnings or errors match a rule below. To try it, inject a failure in the Service Manager.

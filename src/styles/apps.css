@@ -155,7 +155,7 @@
   color: #ef7f8b;
 }
 .t-muted {
-  color: #77777f;
+  color: #8d8d96;
 }
 .t-accent {
   color: color-mix(in srgb, var(--accent) 55%, #f2c6cf);
@@ -1021,24 +1021,29 @@
 .arch-detail p {
   font-size: 0.92rem;
 }
-.window[data-app='architecture'] .arch {
+/* The container is the parent: an element cannot answer its own container query. */
+.window[data-app='architecture'] .app-host {
   container-type: inline-size;
 }
 @container (max-width: 680px) {
   .arch {
     flex-direction: column;
+    overflow-y: auto;
   }
+  .arch-map,
   .arch-detail {
+    flex: none;
     width: auto;
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    max-height: 45%;
+    overflow: visible;
   }
   .arch-layer {
     grid-template-columns: 1fr;
   }
+  .arch-detail {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
 }
-
 /* ================================================================ astral */
 
 .astral {
@@ -1139,7 +1144,7 @@
 .about-head h1 {
   font-size: 1.7rem;
 }
-.about h3 {
+.about h2 {
   margin: var(--sp-4) 0 var(--sp-2);
   font-size: 0.8rem;
   text-transform: uppercase;

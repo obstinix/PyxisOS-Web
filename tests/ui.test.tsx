@@ -4,6 +4,7 @@ import '../src/core/modules';
 import { App } from '../src/App';
 import { runtime } from '../src/core/system';
 import { wm } from '../src/core/windows';
+import { startService, stopService } from '../src/core/services';
 import { HOME } from '../src/core/path';
 
 beforeAll(() => {
@@ -165,5 +166,61 @@ describe('desktop integration', () => {
     });
     expect(screen.queryByRole('dialog', { name: 'System Center' })).toBeNull();
     expect(wm.windows).toHaveLength(0);
+  });
+});
+
+describe('Pyxis Browser controls', () => {
+  it('asks for text instead of ignoring an empty search, and only offers reload on a page', async () => {
+    await bootToDesktop();
+    await act(async () => {
+      wm.open('browser');
+    });
+    const win = await screen.findByRole('dialog', { name: /Pyxis Browser/ });
+    const input = within(win).getByLabelText('Search the web');
+    expect(input).toHaveProperty('required', true);
+    expect(within(win).getByRole('button', { name: 'Reload' })).toHaveProperty('disabled', true);
+  });
+});
+
+describe('Launching over another window', () => {
+  it('keeps the new window in front of the one that had focus', async () => {
+    await bootToDesktop();
+    await act(async () => {
+      wm.open('terminal');
+    });
+    await waitFor(() => expect(document.activeElement?.closest('[data-app="terminal"]')).toBeTruthy());
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /open launcher/ }));
+    });
+    const search = document.activeElement as HTMLInputElement;
+    await act(async () => {
+      fireEvent.change(search, { target: { value: 'System Doctor' } });
+    });
+    await act(async () => {
+      fireEvent.keyDown(search, { key: 'Enter' });
+    });
+    await waitFor(() => expect(document.querySelector('.window.focused')?.getAttribute('data-app')).toBe('doctor'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(document.querySelector('.window.focused')?.getAttribute('data-app')).toBe('doctor');
+  });
+});
+
+describe('System Doctor', () => {
+  it('reports a service stopped after boot, on opening and while open', async () => {
+    await bootToDesktop();
+    await act(async () => {
+      stopService('pyxis-netd', { cascade: true });
+      wm.open('doctor');
+    });
+    const win = await screen.findByRole('dialog', { name: 'System Doctor' });
+    fireEvent.click(await within(win).findByText('Service dependencies', { selector: '.check-row *' }));
+    await waitFor(() => expect(win.textContent).toContain('Stopped: pyxis-netd'));
+    await act(async () => {
+      startService('pyxis-netd');
+      startService('astral-consensusd');
+    });
+    await waitFor(() => expect(win.textContent).not.toContain('Stopped:'));
   });
 });

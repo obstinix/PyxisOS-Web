@@ -155,10 +155,10 @@ export function BrowserApp({ win }: AppProps) {
 
   return (
     <div className="browser" onKeyDown={onKeyDown}>
-      <div className="browser-tabs" role="tablist" aria-label="Browser tabs">
+      <div className="browser-tabs" role="group" aria-label="Browser tabs">
         {state.tabs.map((t) => (
           <div key={t.id} className={`browser-tab${t.id === tab.id ? ' active' : ''}`}>
-            <button role="tab" aria-selected={t.id === tab.id} className="browser-tab-label" onClick={() => selectTab(t.id)} title={currentUrl(t)}>
+            <button aria-current={t.id === tab.id ? 'page' : undefined} className="browser-tab-label" onClick={() => selectTab(t.id)} title={currentUrl(t)}>
               {loading[t.id] && <span className="spinner" aria-label="Loading" />}
               <span className="truncate">{t.title || titleFor(currentUrl(t))}</span>
             </button>
@@ -178,7 +178,7 @@ export function BrowserApp({ win }: AppProps) {
         <button className="icon-btn" aria-label="Forward" title="Forward (Alt+→)" onClick={() => goForward(tab.id)} disabled={tab.index >= tab.stack.length - 1}>
           <Icon.arrowRight size={15} />
         </button>
-        <button className="icon-btn" aria-label="Reload" title="Reload (Ctrl+R)" onClick={reload}>
+        <button className="icon-btn" aria-label="Reload" title="Reload (Ctrl+R)" onClick={reload} disabled={!isWeb && searchQuery(url) === null}>
           <Icon.refresh size={15} />
         </button>
         <button className="icon-btn" aria-label="Home" title="Home" onClick={() => go(HOME_URL)}>
@@ -221,7 +221,9 @@ export function BrowserApp({ win }: AppProps) {
             }}
             aria-label="Address or search"
             aria-autocomplete="list"
-            aria-controls="browser-suggestions"
+            role="combobox"
+            aria-expanded={editing && suggestions.length > 0}
+            aria-controls={editing && suggestions.length > 0 ? 'browser-suggestions' : undefined}
             aria-activedescendant={activeSug >= 0 ? `bsug-${activeSug}` : undefined}
             placeholder="Search with DuckDuckGo & Wikipedia, or enter an address"
             spellCheck={false}
@@ -394,6 +396,7 @@ function InternalPage({ url, go, nonce }: { url: string; go: (u: string) => void
 function StartPage({ go }: { go: (u: string) => void }) {
   const { bookmarks, history } = useStore(browserState);
   const [q, setQ] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div className="browser-page start">
       <h2>Pyxis Browser</h2>
@@ -402,10 +405,11 @@ function StartPage({ go }: { go: (u: string) => void }) {
         onSubmit={(e) => {
           e.preventDefault();
           if (q.trim()) go(q);
+          else inputRef.current?.focus();
         }}
       >
         <Icon.search size={16} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search DuckDuckGo and Wikipedia" aria-label="Search the web" />
+        <input ref={inputRef} required value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search DuckDuckGo and Wikipedia" aria-label="Search the web" />
         <button className="btn primary small" type="submit">
           Search
         </button>
