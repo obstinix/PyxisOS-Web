@@ -1,63 +1,10 @@
-<div align="center">
-
-<img src="public/favicon.svg" alt="PyxisOS logo" width="96" onerror="this.style.display='none'" />
-
 # PyxisOS-Web
 
-### A browser-based simulation of the PyxisOS desktop environment
+A browser-based simulation of the PyxisOS desktop: windows, files, a terminal, diagnostics, a consensus engine and a capability-based security model, in one browser tab.
 
-**Windows, files, terminal, diagnostics, a consensus engine and a capability-based security model, all running in a single browser tab.**
+[Open it](https://obstinix.github.io/PyxisOS-Web/) | [Demo video](https://github.com/obstinix/PyxisOS-Web/releases/download/v0.1.1/pyxisos-web-demo.mp4)
 
-[**Live Demo**](https://obstinix.github.io/PyxisOS-Web/) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Native OS](https://github.com/obstinix/PyxisOS)
-
-<br />
-
-[![CI](https://img.shields.io/github/actions/workflow/status/obstinix/PyxisOS-Web/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/obstinix/PyxisOS-Web/actions)
-[![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?style=for-the-badge&logo=github&logoColor=white)](https://obstinix.github.io/PyxisOS-Web/)
-[![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.1.0%20Beta-orange?style=for-the-badge)](IMPLEMENTATION_STATUS.md)
-
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
-[![Vitest](https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev)
-[![Node](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![No Telemetry](https://img.shields.io/badge/Telemetry-None-success?style=flat-square)](#security-and-privacy)
-[![Stars](https://img.shields.io/github/stars/obstinix/PyxisOS-Web?style=flat-square&logo=github)](https://github.com/obstinix/PyxisOS-Web/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/obstinix/PyxisOS-Web?style=flat-square&logo=git&logoColor=white)](https://github.com/obstinix/PyxisOS-Web/commits/main)
-[![Issues](https://img.shields.io/github/issues/obstinix/PyxisOS-Web?style=flat-square)](https://github.com/obstinix/PyxisOS-Web/issues)
-
-</div>
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Real vs. Simulated](#real-vs-simulated)
-- [Quick Tour](#quick-tour)
-- [Features](#features)
-- [Applications](#applications)
-- [Architecture](#architecture)
-- [Internals (Deep Dives)](#internals-deep-dives)
-- [Design Principles](#design-principles)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Terminal Reference](#terminal-reference)
-- [Natural-Language Commands](#natural-language-commands)
-- [Persistence](#persistence)
-- [Getting Started](#getting-started)
-- [Testing and CI](#testing-and-ci)
-- [Security and Privacy](#security-and-privacy)
-- [Known Limitations](#known-limitations)
-- [Roadmap](#roadmap)
-- [FAQ](#faq)
-- [Troubleshooting](#troubleshooting)
-- [Relationship to PyxisOS](#relationship-to-pyxisos)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License and Attribution](#license-and-attribution)
-
----
+![System Doctor next to the Service Manager after a service was stopped](assets/screenshots/desktop.png)
 
 ## Overview
 
@@ -68,10 +15,7 @@ The native operating system, an x86_64 kernel with the **Lunar Core** microkerne
 > **This is not an emulator and it does not boot a kernel.**
 > Everything runs as a single-page web application. Windows, files, the terminal, settings, diagnostics and the browser are real, working features of this app. Kernel, hardware, daemon and process behaviour is **simulated and clearly labelled** in the interface.
 
-### Highlights
-
-| | |
-|---|---|
+---|---|
 | **22 applications** | Files, terminal, editor, browser, system doctor, service manager, consensus visualizer and more |
 | **Full window manager** | Drag, 8-edge resize, snapping, four workspaces, per-window crash recovery |
 | **Honest by design** | Every value is labelled LIVE, PROJECT, SIMULATED or UNAVAILABLE |
@@ -80,22 +24,18 @@ The native operating system, an x86_64 kernel with the **Lunar Core** microkerne
 | **Private** | No analytics, no tracking, no telemetry, no `eval` |
 | **Well tested** | Unit and integration suites with Vitest and Testing Library, run in CI on every push |
 
----
-
 ## Real vs. Simulated
 
 Every value and feature in the UI carries one of these badges:
 
 | Label | Meaning | Examples |
 |---|---|---|
-| ![LIVE](https://img.shields.io/badge/-LIVE-2ea043?style=flat-square) | Read from your browser, or a real operation of this web app | Uptime, logical CPUs, storage quota, battery (where exposed), files, windows, browser tabs |
-| ![PROJECT](https://img.shields.io/badge/-PROJECT-1f6feb?style=flat-square) | Verified metadata of the native PyxisOS project | Release, architecture, component status |
-| ![SIMULATED](https://img.shields.io/badge/-SIMULATED-d29922?style=flat-square) | Behaviour modelled for the demo | Kernel label, services (`pyxis-netd`, `aegis-policyd`), process resources, consensus rounds, Aegis policy |
-| ![UNAVAILABLE](https://img.shields.io/badge/-UNAVAILABLE-6e7681?style=flat-square) | Not possible in a browser | Lunar Core kernel link, device access |
+| **LIVE** | Read from your browser, or a real operation of this web app | Uptime, logical CPUs, storage quota, battery (where exposed), files, windows, browser tabs |
+| **PROJECT** | Verified metadata of the native PyxisOS project | Release, architecture, component status |
+| **SIMULATED** | Behaviour modelled for the demo | Kernel label, services (`pyxis-netd`, `aegis-policyd`), process resources, consensus rounds, Aegis policy |
+| **UNAVAILABLE** | Not possible in a browser | Lunar Core kernel link, device access |
 
 Simulated operations never touch your computer. Stopping a "service" changes the demo's model, and the terminal never runs host commands.
-
----
 
 ## Quick Tour
 
@@ -126,8 +66,6 @@ New here? These two-minute walkthroughs show how the pieces fit together. The ap
 2. Edit `settings.json` in the **Configuration Editor**, save, then use change history to restore the previous version.
 3. Run the **Self-Test and Recovery** app to execute 11 functional self-tests on isolated instances.
 
----
-
 ## Features
 
 ### Desktop
@@ -145,54 +83,6 @@ New here? These two-minute walkthroughs show how the pieces fit together. The ap
 | **Wallpapers and Theme Studio** | Seven wallpapers (including animated and time-of-day), accent colours, typeface, corner radius, density, window opacity, blur, light/dark, all applied through design tokens. |
 | **Context menus** | Desktop, title bars, dock items, files, launcher apps. Keyboard accessible (`Shift+F10`). |
 | **First-run setup and guided demo** | Short, skippable onboarding and a 10-step walkthrough, both replayable. |
-
-### Feature map
-
-```mermaid
-mindmap
-  root((PyxisOS-Web))
-    Desktop
-      Window manager
-      4 workspaces
-      Dock
-      Launcher
-      Command palette
-      Theme Studio
-      Tray and quick settings
-    Files and Editing
-      Files with Trash
-      Text Editor
-      Config Editor
-      Virtual filesystem
-    Terminal
-      psh shell
-      40+ commands
-      Pipes and redirection
-    System Tools
-      System Doctor
-      System Monitor
-      Process Explorer
-      Service Manager
-      System Journal
-      Event Correlation
-    PyxisOS Concepts
-      Architecture Explorer
-      Kernel and Boot Lab
-      Astral Consensus
-      Aegis Security
-      Astral Intelligence
-    Reliability
-      Self-Test
-      Versioned persistence
-      Backups and recovery
-      Export and import profile
-    Web
-      Pyxis Browser
-      Sandboxed frames
-```
-
-
----
 
 ## Applications
 
@@ -237,8 +127,6 @@ mindmap
 |---|---|
 | **Self-Test and Recovery** | 11 functional self-tests on isolated instances, plus targeted resets that explain what they remove. |
 | **Settings, System Center, About** | Appearance, desktop, accessibility, shortcuts, notifications, privacy, storage, session and help. |
-
----
 
 ## Architecture
 
@@ -364,7 +252,6 @@ PyxisOS-Web/
 ├── index.html
 ├── vite.config.ts
 ├── tsconfig.json
-├── IMPLEMENTATION_STATUS.md
 ├── NOTICE.md
 └── LICENSE
 ```
@@ -380,212 +267,6 @@ PyxisOS-Web/
 | Testing | Vitest 4, Testing Library, jsdom, fake-indexeddb |
 | CI/CD | GitHub Actions, GitHub Pages |
 
----
-
-## Internals (Deep Dives)
-
-Simplified diagrams of how the main subsystems behave. They describe the design at a conceptual level, and the source in `src/core/` is the reference.
-
-### App launch path
-
-Every entry point (dock, launcher, palette, assistant, terminal `open`) goes through the same window manager and app registry.
-
-```mermaid
-flowchart LR
-    D["Dock"] --> WM
-    L["Launcher"] --> WM
-    P["Command palette"] --> WM
-    A["Assistant"] --> WM
-    T["Terminal: open"] --> WM
-    WM["Window manager<br/>windows.ts"] --> R["App registry<br/>apps.ts"]
-    R --> CAP["Declared capabilities<br/>capabilities.ts"]
-    CAP --> AEG["Aegis policy<br/>aegis.ts"]
-    R --> UI["Render app UI<br/>apps/index.tsx"]
-    WM --> ERR{"App throws?"}
-    ERR -- Yes --> REC["Per-window crash recovery<br/>other windows unaffected"]
-    ERR -- No --> OK["Window focused and stacked"]
-```
-
-### Window lifecycle
-
-```mermaid
-stateDiagram-v2
-    [*] --> Normal: launch app
-    Normal --> Minimised: Alt+M
-    Minimised --> Normal: restore from dock
-    Normal --> Maximised: maximise
-    Maximised --> Normal: restore
-    Normal --> Snapped: Alt+Shift+Arrow or edge drag
-    Snapped --> Normal: drag away
-    Normal --> Crashed: app error
-    Crashed --> Normal: recover window
-    Normal --> Closed: Alt+W
-    Maximised --> Closed: Alt+W
-    Snapped --> Closed: Alt+W
-    Closed --> [*]
-```
-
-### Workspaces
-
-Four virtual workspaces each keep their own window arrangement. Windows can be moved between them, and the layout is saved with the session.
-
-```mermaid
-flowchart LR
-    subgraph W1["Workspace 1 · Alt+1"]
-        a1["Terminal"]
-        a2["Files"]
-    end
-    subgraph W2["Workspace 2 · Alt+2"]
-        b1["Browser"]
-    end
-    subgraph W3["Workspace 3 · Alt+3"]
-        c1["System Doctor"]
-        c2["Journal"]
-    end
-    subgraph W4["Workspace 4 · Alt+4"]
-        d1["Consensus Visualizer"]
-    end
-    W1 <-- "Alt+Shift+N moves a window" --> W2
-    W2 <--> W3
-    W3 <--> W4
-```
-
-### Command palette and intent resolution
-
-```mermaid
-flowchart TD
-    IN["Ctrl+K · typed text"] --> FZ["Fuzzy search<br/>actions, apps, files"]
-    IN --> NL["Sentence matched to an intent<br/>intents.ts"]
-    FZ --> ACT
-    NL --> ACT{"In the fixed allowlist?<br/>actions.ts"}
-    ACT -- No --> REF["Refused"]
-    ACT -- Yes --> CAPQ{"Needs a capability?"}
-    CAPQ -- Yes --> AP["Wait for user approval"]
-    CAPQ -- No --> DES
-    AP -- approved --> DES{"Destructive?"}
-    AP -- rejected --> REF
-    DES -- Yes --> CONF["Always ask for confirmation"]
-    DES -- No --> RUN["Execute"]
-    CONF -- confirmed --> RUN
-    CONF -- cancelled --> REF
-    RUN --> LOG["Record in Assistant Activity"]
-```
-
-### Terminal (`psh`) pipeline
-
-```mermaid
-flowchart LR
-    I["Input line"] --> TOK["Tokenise and parse"]
-    TOK --> SEQ["Split on ; and &&"]
-    SEQ --> PIPE["Pipes and redirection"]
-    PIPE --> REG["Command registry<br/>40+ commands"]
-    REG --> VFS[("Virtual filesystem")]
-    REG --> SVC[("Service model and process table")]
-    REG --> OUT["Output to terminal"]
-    HELP["help"] -. generated from .-> REG
-    TAB["Tab completion"] -. reads .-> REG
-    TAB -. reads .-> VFS
-```
-
-The terminal never executes host commands. Every command is a function in the registry operating on in-browser state.
-
-### Service lifecycle (simulated daemons)
-
-```mermaid
-stateDiagram-v2
-    [*] --> Stopped
-    Stopped --> Starting: start
-    Starting --> Running: dependencies ready
-    Starting --> Failed: start error
-    Running --> Stopped: stop
-    Running --> Starting: restart
-    Running --> Failed: failure injection
-    Failed --> Starting: restart
-    Failed --> Stopped: stop
-```
-
-Each transition is written to the **System Journal** and visible in the Process Explorer and the Doctor. Services can also be flagged *enabled at boot*.
-
-### File lifecycle and Trash
-
-```mermaid
-stateDiagram-v2
-    [*] --> Present: create
-    Present --> InTrash: delete in Files
-    InTrash --> Present: restore or undo
-    InTrash --> Purged: delete from Trash
-    Present --> Purged: rm in terminal
-    Purged --> [*]
-```
-
-### Diagnostics and event correlation
-
-```mermaid
-flowchart LR
-    subgraph SRC["Sources"]
-        S1["Runtime and browser data"]
-        S2["Storage quota"]
-        S3["Services and processes"]
-        S4["Persistence validation"]
-    end
-    SRC --> CHK["Diagnostic checks<br/>diagnostics.ts"]
-    CHK --> FND["Findings<br/>what, why, condition,<br/>evidence, severity,<br/>simulated or not"]
-    FND --> REM["One-click remediation<br/>where safe"]
-    FND --> EXP["Export or save to Documents"]
-    EV["System events<br/>events.ts"] --> COR["Deterministic correlation rules<br/>correlation.ts"]
-    COR --> INC["Incidents<br/>confidence + evidence +<br/>correlation is not causation note"]
-    FND --> JR["System Journal"]
-    INC --> JR
-```
-
-### Astral consensus (simplified)
-
-```mermaid
-flowchart TD
-    PR["Proposal"] --> V["Agents cast votes"]
-    V --> W["Domain weighting"]
-    W --> SV{"Security veto?"}
-    SV -- Yes --> REJ["Vetoed"]
-    SV -- No --> CF{"Unresolved conflict?"}
-    CF -- Yes --> ESC["Escalated"]
-    CF -- No --> DEC["Deterministic decision"]
-```
-
-The arbitrator is deterministic: the same proposal and votes always produce the same result. The TypeScript port in `src/core/consensus.ts` derives from the native PyxisOS arbitrator.
-
-### Persistence: load, validate, recover
-
-```mermaid
-flowchart TD
-    START["App loads"] --> READ["Read record from IndexedDB<br/>fallback: localStorage, then memory"]
-    READ --> VAL{"Valid shape and<br/>supported schema version?"}
-    VAL -- Yes --> USE["Use stored data"]
-    VAL -- No --> BK["Keep original as key.backup"]
-    BK --> DEF["Fall back to defaults"]
-    DEF --> REP["Report in boot log and System Doctor"]
-    USE --> READY["Boot finishes"]
-    REP --> READY
-    READY --> SAVE["Saving enabled<br/>only after boot has loaded"]
-```
-
-### Request trust boundaries
-
-```mermaid
-flowchart LR
-    subgraph BR["Browser tab · PyxisOS-Web"]
-        direction TB
-        UIX["UI and apps"] --> BRK["Aegis capability broker"]
-        BRK --> CORE["Core: VFS, services, settings"]
-        CORE --> ST[("Browser storage")]
-        BF["Browser app<br/>sandboxed frames"]
-    end
-    BF -- "search and page loads only" --> NET["DuckDuckGo API · Wikipedia API · sites you open"]
-    UIX -. "blocked: no host commands" .-> HOST["Your computer"]
-    CORE -. "blocked: no telemetry" .-> TEL["Analytics or tracking"]
-```
-
----
-
 ## Design Principles
 
 | Principle | What it means in practice |
@@ -599,8 +280,6 @@ flowchart LR
 | **Deterministic and explainable** | Consensus, correlation and the assistant are rule-based and show their evidence. |
 | **Private** | No telemetry, no `eval`, no host access. |
 | **Accessible** | Keyboard navigation everywhere, reduced motion, high contrast, density and theme controls. |
-
----
 
 ## Keyboard Shortcuts
 
@@ -617,8 +296,6 @@ flowchart LR
 
 > Browsers reserve some shortcuts (such as `Ctrl+T` and `Ctrl+W`), so PyxisOS uses Alt-based alternatives.
 
----
-
 ## Terminal Reference
 
 ```text
@@ -632,8 +309,6 @@ PyxisOS  pyxis <--version|info|doctor|status|runtime|hardware|apps|open>
 ```
 
 `help` is generated from the command registry. Filesystem commands share the same virtual filesystem as Files and the editor. `rm` deletes permanently (Files uses the Trash).
-
----
 
 ## Natural-Language Commands
 
@@ -652,8 +327,6 @@ The assistant and command palette map sentences to a **fixed allowlist** of acti
 
 Anything else is refused. Actions that need a capability wait for your approval, and destructive ones always ask for confirmation. Every proposal and outcome is recorded in **Assistant Activity**.
 
----
-
 ## Persistence
 
 | Data | Storage |
@@ -663,8 +336,6 @@ Anything else is refused. Actions that need a capability wait for your approval,
 
 - Records are **validated on load**. Invalid or newer-schema records fall back to defaults, and the original is kept under `<key>.backup`. The boot log and System Doctor report it.
 - **Export and import** a full profile from Settings.
-
----
 
 ## Getting Started
 
@@ -694,8 +365,6 @@ The build is static with relative asset paths, so it can be hosted anywhere that
 
 **Supported browsers:** current Chrome, Edge, Firefox and Safari. The JS heap metric and battery status are available only in Chromium-based browsers.
 
----
-
 ## Testing and CI
 
 The `CI` workflow runs on every push and pull request:
@@ -713,10 +382,6 @@ flowchart LR
 
 To enable deployment on a fork: **Settings → Pages → Source: GitHub Actions**.
 
-Current feature-by-feature status and test results: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
-
----
-
 ## Security and Privacy
 
 - **No analytics, tracking or telemetry.** The only network requests are those Pyxis Browser makes when you search or open a page (DuckDuckGo Instant Answer API, Wikipedia API and the sites you open).
@@ -726,8 +391,6 @@ Current feature-by-feature status and test results: [IMPLEMENTATION_STATUS.md](I
 - Browser frames are **sandboxed without top-navigation**. Non-http(s) URLs and PyxisOS-Web's own origin are refused.
 - Aegis checks are **application-level controls inside this page**. They are not kernel isolation and not a replacement for browser or OS security.
 
----
-
 ## Known Limitations
 
 - The Lunar Core kernel is **not booted**. Nothing runs on bare metal.
@@ -736,85 +399,6 @@ Current feature-by-feature status and test results: [IMPLEMENTATION_STATUS.md](I
 - Pyxis Browser cannot embed sites that forbid framing, and cannot see navigation inside embedded pages ([details](docs/BROWSER.md)).
 - Process resources and simulated service states are models, not measurements.
 - Astral Intelligence is deterministic and rule-based, **not a language model**.
-
----
-
-## Roadmap
-
-**Shipped in 0.1.0**
-
-- [x] Desktop shell: window manager, four workspaces, dock, launcher, palette, tray, notifications
-- [x] 22 applications on a shared virtual filesystem and service model
-- [x] Aegis capability broker with audit log
-- [x] Deterministic consensus visualizer (TypeScript port)
-- [x] Explainable diagnostics, event correlation and 11 self-tests
-- [x] Versioned persistence with backup and recovery
-- [x] CI with typecheck, tests, build and GitHub Pages deploy
-
-**Ideas for future versions** (edit to match your plans)
-
-- [ ] Screenshots and a short demo GIF in this README
-- [ ] End-to-end browser tests for the guided demo
-- [ ] Binary file support in the virtual filesystem
-- [ ] Deeper sync with the native PyxisOS component status
-- [ ] More consensus scenarios and a shareable scenario link
-- [ ] Localisation
-
-Track status in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
-
----
-
-## FAQ
-
-<details>
-<summary><b>Is this an emulator? Does it boot PyxisOS?</b></summary>
-
-No. It is a web app that simulates the desktop experience. The native kernel is not booted and nothing runs on bare metal. See [Real vs. Simulated](#real-vs-simulated).
-</details>
-
-<details>
-<summary><b>Where are my files stored?</b></summary>
-
-In your browser profile (IndexedDB, with fallbacks), not on your disk. Clearing site data erases them, so use the export in Settings to back up.
-</details>
-
-<details>
-<summary><b>Does the terminal run real commands on my machine?</b></summary>
-
-Never. `psh` operates only on the in-browser virtual filesystem and service model.
-</details>
-
-<details>
-<summary><b>Is the assistant an AI model?</b></summary>
-
-No. Astral Intelligence is deterministic and rule-based. It maps your sentence to a fixed allowlist of actions and works offline.
-</details>
-
-<details>
-<summary><b>Does it send any data anywhere?</b></summary>
-
-No analytics or telemetry. The only network requests are the ones Pyxis Browser makes when you search or open a page.
-</details>
-
-<details>
-<summary><b>Does it work on a phone?</b></summary>
-
-Yes, the window manager has a compact (phone) mode. Some metrics, such as JS heap and battery, depend on browser support.
-</details>
-
-<details>
-<summary><b>How do I reset everything?</b></summary>
-
-Use the targeted resets in **Self-Test and Recovery** or Settings, or follow [docs/RECOVERY.md](docs/RECOVERY.md).
-</details>
-
-<details>
-<summary><b>Can I host my own copy?</b></summary>
-
-Yes. `npm run build` produces a static site in `dist/` with relative asset paths. If you host a modified version for others over a network, the AGPL-3.0 requires you to offer the corresponding source.
-</details>
-
----
 
 ## Troubleshooting
 
@@ -829,8 +413,6 @@ Yes. `npm run build` produces a static site in `dist/` with relative asset paths
 | GitHub Pages deploy does not publish on a fork | Set **Settings → Pages → Source: GitHub Actions**. |
 | `npm install` or `npm run dev` fails | Use Node.js 20 or newer, and delete `node_modules` and reinstall. |
 
----
-
 ## Relationship to PyxisOS
 
 | | **PyxisOS** (native) | **PyxisOS-Web** (this repo) |
@@ -842,44 +424,17 @@ Yes. `npm run build` produces a static site in `dist/` with relative asset paths
 | Runs on | Bare metal | Any modern browser |
 | Repository | [obstinix/PyxisOS](https://github.com/obstinix/PyxisOS) | [obstinix/PyxisOS-Web](https://github.com/obstinix/PyxisOS-Web) |
 
----
-
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Progress, feature-by-feature status, test results |
+| [docs/INTERNALS.md](docs/INTERNALS.md) | Diagrams of windows, workspaces, the terminal, services, consensus and persistence |
 | [docs/BROWSER.md](docs/BROWSER.md) | Pyxis Browser design decision and its limits |
-| [docs/RECOVERY.md](docs/RECOVERY.md) | In-app resets, and returning the source to its pre-expansion state |
+| [docs/RECOVERY.md](docs/RECOVERY.md) | What each in-app reset removes and keeps |
 | [NOTICE.md](NOTICE.md) | Provenance and third-party licences |
-
----
-
-## Contributing
-
-Issues and pull requests are welcome.
-
-1. Fork the repository and create a branch from `main`.
-2. Run `npm run typecheck && npm test` before committing.
-3. Keep new simulated behaviour **labelled** (LIVE / PROJECT / SIMULATED / UNAVAILABLE).
-4. Open a pull request describing what changed and why.
-
----
 
 ## License and Attribution
 
 PyxisOS-Web is licensed under the **GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)). If you host a modified version for others over a network, the AGPL requires you to offer them the corresponding source.
 
 The consensus port and boot-path content derive from [obstinix/PyxisOS](https://github.com/obstinix/PyxisOS) (Apache-2.0). See [NOTICE.md](NOTICE.md) for provenance and third-party licences.
-
----
-
-<div align="center">
-
-**Built by [Obsti](https://github.com/obstinix)**
-
-If this project helps you, consider giving it a ⭐
-
-[![Star History](https://img.shields.io/github/stars/obstinix/PyxisOS-Web?style=social)](https://github.com/obstinix/PyxisOS-Web/stargazers)
-
-</div>
